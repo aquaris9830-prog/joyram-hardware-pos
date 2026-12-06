@@ -1,0 +1,527 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+
+  /* Global removal of up/down arrow spinners for direct keyboard typing everywhere */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Custom scrollbars */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.7);
+}
+
+/* Font stack ensuring Indian Rupee symbol (₹, U+20B9) renders cleanly without fallback collisions */
+@font-face {
+  font-family: 'Times New Roman GST';
+  src: local('Segoe UI'), local('Arial'), local('Noto Sans');
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: 'Times New Roman GST';
+  src: local('Times New Roman'), local('Times');
+}
+
+/* Standard A4 Print & PDF Media Rules */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  *, *::before, *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body, #root, .app-container {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide Sidebar, Topbars, Modals Chrome, Buttons, Scrollbars */
+  aside, nav, header, .sidebar, .no-print, .print-hide, .modal-header, .modal-footer, button {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Unclip Modal & Print Wrapper */
+  .modal-overlay, .modal-content, .invoice-preview-container, .fixed, [class*="fixed"], [class*="backdrop-blur"], [class*="bg-black"], [class*="dark:bg-slate"], [class*="bg-slate-200"], [class*="bg-slate-950"] {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Force the Invoice & Receipt Sheet to Fill A4 Cleanly */
+  #printable-invoice, .invoice-print-sheet, #printable-receipt, .receipt-print-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* Strict table border enforcement and no cut-off cells */
+  thead {
+    display: table-header-group !important;
+  }
+  tfoot {
+    display: table-footer-group !important;
+  }
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .page-break-before {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  .page-break-avoid {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+/* ============================================================== */
+/* CLEAN MINIMALIST A4 GST TAX INVOICE STYLESHEET */
+/* Modern Sans-Serif Typography & Razor-Sharp Tabular Numerics */
+/* ============================================================== */
+/* ============================================================== */
+/* MODULAR INDIAN GST-COMPLIANT A4 TAX INVOICE STYLESHEET */
+/* Zero Overlap Architecture • CSS Grid • table-layout: fixed */
+/* ============================================================== */
+.gst-invoice-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 10mm;
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+
+.gst-box-frame {
+  border: 1.5px solid #1f2937;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* 1. Company Header */
+.gst-header-block {
+  padding: 8px 12px;
+  text-align: center;
+  border-bottom: 1.5px solid #1f2937;
+  background: #ffffff;
+}
+.gst-company-title {
+  font-size: 15pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.2;
+}
+.gst-company-details {
+  font-size: 8pt;
+  color: #4b5563;
+  line-height: 1.35;
+  margin-top: 2px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.gst-company-tax-id {
+  font-size: 8.5pt;
+  color: #0f172a;
+  margin-top: 3px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-weight: 600;
+}
+.gst-tax-invoice-banner {
+  font-size: 10.5pt;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1e40af;
+  margin-top: 3px;
+  padding-top: 3px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* 2. Metadata Grid (4 Columns) */
+.gst-meta-grid-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1.5px solid #1f2937;
+  background-color: #f8fafc;
+}
+.gst-meta-item {
+  padding: 5px 8px;
+  border-right: 1px solid #1f2937;
+  font-size: 8pt;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.gst-meta-item:last-child {
+  border-right: none;
+}
+.gst-meta-lbl {
+  font-size: 7pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.5px;
+  margin-bottom: 1px;
+}
+.gst-meta-val {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* 3. Party Details (Bill To & Ship To Side-by-Side) */
+.gst-party-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1.5px solid #1f2937;
+  background: #ffffff;
+}
+.gst-party-box {
+  padding: 8px 10px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.gst-party-box.gst-bill-to {
+  border-right: 1.5px solid #1f2937;
+}
+.gst-box-tag {
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #475569;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.gst-party-title {
+  font-size: 10pt;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 2px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.gst-party-info {
+  font-size: 8pt;
+  color: #334155;
+  line-height: 1.35;
+}
+
+/* Continuation Header */
+.gst-continuation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1.5px solid #1f2937;
+  background: #f8fafc;
+  font-size: 8pt;
+}
+
+/* 4. Line Items Table (table-layout: fixed) */
+.gst-items-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-bottom: 1.5px solid #1f2937;
+}
+.gst-items-table th {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 5px 4px;
+  border-bottom: 1.5px solid #1f2937;
+  border-right: 1px solid #1f2937;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.gst-items-table td {
+  padding: 5px 4px;
+  border-right: 1px solid #1f2937;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 8pt;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.gst-items-table th:last-child,
+.gst-items-table td:last-child {
+  border-right: none;
+}
+.text-right { text-align: right !important; }
+.text-center { text-align: center !important; }
+.font-bold { font-weight: 700 !important; }
+
+/* 5. Full-Row HSN/SAC Tax Summary Table (100% Width) */
+.gst-hsn-full-row {
+  width: 100%;
+  border-bottom: 1.5px solid #1f2937;
+  background: #ffffff;
+}
+.gst-hsn-header {
+  background: #f8fafc;
+  padding: 3px 8px;
+  font-weight: 700;
+  font-size: 7pt;
+  border-bottom: 1px solid #1f2937;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1e293b;
+}
+.gst-hsn-breakdown-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 7.5pt;
+}
+.gst-hsn-breakdown-table th,
+.gst-hsn-breakdown-table td {
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #1f2937;
+  padding: 3px 6px;
+}
+.gst-hsn-breakdown-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #1e293b;
+  border-bottom: 1px solid #1f2937;
+  text-transform: uppercase;
+  font-size: 7pt;
+}
+.gst-hsn-breakdown-table th:last-child,
+.gst-hsn-breakdown-table td:last-child {
+  border-right: none;
+}
+.gst-hsn-total-row {
+  background: #f8fafc;
+  font-weight: 700;
+  border-top: 1px solid #1f2937;
+}
+
+/* 6. Side-by-Side Bank Remittance Details & Final Bill Summary */
+.gst-middle-summary-grid {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  border-bottom: 1.5px solid #1f2937;
+  background: #ffffff;
+}
+.gst-mid-col-left {
+  border-right: 1.5px solid #1f2937;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 7.5pt;
+}
+.gst-bank-upi-wrap {
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+}
+.gst-bank-info-box {
+  flex: 1;
+}
+.gst-footer-heading {
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.gst-bank-details {
+  line-height: 1.35;
+  color: #334155;
+}
+.gst-upi-qr-box {
+  width: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 6px;
+}
+.gst-terms-wrap {
+  border-top: 1px solid #e2e8f0;
+  padding: 3.5px 8px;
+  font-size: 6.5pt;
+  color: #475569;
+  line-height: 1.25;
+}
+.gst-words-container {
+  padding: 4px 8px;
+  border-top: 1px solid #1f2937;
+  background: #f8fafc;
+}
+.gst-words-lbl {
+  font-size: 6.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.5px;
+  display: block;
+}
+.gst-words-val {
+  font-size: 7.5pt;
+  font-weight: 700;
+  font-style: italic;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.gst-mid-col-right {
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 8pt;
+}
+.gst-sum-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  font-size: 8pt;
+}
+.gst-grand-total-line {
+  border-top: 1.5px solid #1f2937;
+  border-bottom: 1.5px solid #1f2937;
+  padding: 4px 0;
+  margin: 3px 0;
+  font-size: 10.5pt;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* 7. Single Straight-Line Footer Declaration & Notice */
+.gst-single-line-declaration {
+  width: 100%;
+  padding: 5.5px 8px;
+  background-color: #f8fafc;
+  text-align: center;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   LOW-SPEC / CPU MODE OPTIMIZATIONS
+   Strips heavy blur filters, multi-layer shadows & transitions
+   for instantaneous responsiveness on budget/older PCs
+   ========================================================= */
+.low-spec-mode *,
+.low-spec-mode *::before,
+.low-spec-mode *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.low-spec-mode .backdrop-blur-sm,
+.low-spec-mode .backdrop-blur-md,
+.low-spec-mode .backdrop-blur-lg,
+.low-spec-mode [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: rgba(15, 23, 42, 0.85) !important;
+}
+
+.low-spec-mode .shadow-sm,
+.low-spec-mode .shadow-md,
+.low-spec-mode .shadow-lg,
+.low-spec-mode .shadow-xl,
+.low-spec-mode .shadow-2xl {
+  box-shadow: none !important;
+}
+
